@@ -36,7 +36,11 @@ export const generateRegularRoutes = <T extends BaseRoute, M>(
       .filter(Boolean)
 
     segments.reduce((parent, segment, index) => {
-      const path = segment.replace(...patterns.slash).replace(...patterns.optional)
+      const path = segment
+        .replace(...patterns.slash)
+        .split('/')
+        .map((part) => part.replace(...patterns.optional))
+        .join('/')
       const root = index === 0
       const leaf = index === segments.length - 1 && segments.length > 1
       const node = !root && !leaf

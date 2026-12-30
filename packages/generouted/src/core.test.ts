@@ -36,6 +36,18 @@ test('preserved routes generation', () => {
   })
 })
 
+test('optional segments in flat route files stay on a single route', () => {
+  const modules = {
+    '/src/pages/foo.-[bar].tsx': {},
+    '/src/pages/my-blog.-en.-[slug].tsx': {},
+  }
+
+  expect(generateRegularRoutes(modules, () => ({}))).toStrictEqual([
+    { path: 'foo/:bar?', id: 'foo.-[bar]' },
+    { path: 'my-blog/en?/:slug?', id: 'my-blog.-en.-[slug]' },
+  ])
+})
+
 test('regular routes generation', () => {
   const modules = {
     '/src/pages/(auth)/_layout.tsx': {},
